@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LeBron James - The GOAT</title>
+<style>
+/* ====================== Reset and Base Styles ====================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: url('https://wallpapers.com/images/hd/lebron-james-red-nba-cleveland-cavaliers-jersey-23-qm77xsla6484q3wd.jpg') 
+              no-repeat center center fixed;
+  background-size: cover;
+  color: white; /* ensures text is readable */
+  margin: 0;    /* optional: removes default spacing */
+  font-family: Arial, sans-serif; /* optional: keeps font clean */
+}
+
+
+h1, h2, h3 {
+  font-family: 'Arial Black', sans-serif;
+  margin-bottom: 0.5em;
+}
+
+/* ====================== Container ====================== */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px 0;
+}
+
+/* ====================== Header ====================== */
+header {
+  text-align: center;
+  padding: 50px 0 30px 0;
+}
+
+header h1 {
+  font-size: 3em;
+  color: #f1c40f;
+}
+
+header p {
+  font-size: 1.2em;
+  color: #ccc;
+}
+
+/* ====================== Section Styles ====================== */
+section {
+  padding: 50px 0;
+  border-bottom: 1px solid #333;
+}
+
+/* ====================== Stats Grid ====================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.stat-box {
+  background-color: #222;
+  border: 2px solid #f1c40f;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.stat-box:hover {
+  transform: translateY(-10px);
+  background-color: #333;
+}
+
+.stat-box h3 {
+  font-size: 2em;
+  color: #f1c40f;
+}
+
+.stat-box p {
+  font-size: 1.1em;
+  color: #fff;
+}
+
+/* ====================== Progress Bars ====================== */
+.progress-bar {
+  background-color: #333;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0;
+  height: 25px;
+}
+
+.progress-bar-inner {
+  height: 100%;
+  text-align: right;
+  padding-right: 10px;
+  line-height: 25px;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 20px;
+  width: 0;
+}
+
+/* Colors */
+.skill-pts { background-color: #f1c40f; }
+.skill-asts { background-color: #e67e22; }
+.skill-rebs { background-color: #1abc9c; }
+.skill-def { background-color: #3498db; }
+
+/* ====================== Image Section ====================== */
+.image-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.image-box {
+  flex: 1 1 250px;
+  text-align: center;
+}
+
+.image-box img {
+  width: 200px;
+  border-radius: 15px;
+  border: 3px solid #f1c40f;
+  transition: transform 0.3s;
+}
+
+.image-box img:hover {
+  transform: scale(1.1);
+}
+
+.image-box p {
+  margin-top: 10px;
+  font-size: 1em;
+  color: #ccc;
+}
+
+/* ====================== Timeline ====================== */
+.timeline {
+  position: relative;
+  padding-left: 60px;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 30px; /* center line for the dots */
+  width: 4px; 
+  height: 100%; 
+  background: #f1c40f; /* vertical line */
+}
+
+.timeline-item {
+  margin-bottom: 30px;
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -40px;
+  width: 20px;
+  height: 20px;
+  background-color: #f1c40f;
+  border-radius: 50%;
+  top: 10;
+}
+
+.timeline-item h3 {
+  margin-bottom: 5px;
+}
+
+.timeline-item p {
+  color: #ccc;
+}
+
+/* ====================== Footer ====================== */
+footer {
+  text-align: center;
+  padding: 50px 0;
+  background-color: #111;
+  color: #aaa;
+}
+
+/* ====================== Animation ====================== */
+@keyframes grow {
+  from { width: 0; }
+  to { width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>LeBron James - The GOAT</h1>
+  <p>An infographic on why LeBron James is the Greatest of All Time in basketball.</p>
+</header>
+
+<div class="container">
+
+  <!-- ====================== Career Stats ====================== -->
+  <section>
+    <h2>Career Stats</h2>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <h3>50,586</h3>
+        <p>Points Scored</p>
+      </div>
+      <div class="stat-box">
+        <h3>13,726</h3>
+        <p>Assists</p>
+      </div>
+      <div class="stat-box">
+        <h3>14,385</h3>
+        <p>Rebounds</p>
+      </div>
+      <div class="stat-box">
+        <h3>4</h3>
+        <p>NBA Championships</p>
+      </div>
+      <div class="stat-box">
+        <h3>19</h3>
+        <p>All-Star Appearances</p>
+      </div>
+      <div class="stat-box">
+        <h3>17</h3>
+        <p>All-NBA First Team</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== Skills ====================== -->
+  <section>
+    <h2>Skills Breakdown</h2>
+    <p>LeBron excels in every aspect of the game. Here’s a visual breakdown:</p>
+    
+    <h3>Scoring</h3>
+    <div class="progress-bar"><div class="progress-bar-inner skill-pts" style="width: 98%">98%</div></div>
+    
+    <h3>Assists</h3>
+    <div class="progress-bar"><div class="progress-bar-inner skill-asts" style="width: 92%">92%</div></div>
+    
+    <h3>Rebounds</h3>
+    <div class="progress-bar"><div class="progress-bar-inner skill-rebs" style="width: 90%">90%</div></div>
+    
+    <h3>Defense</h3>
+    <div class="progress-bar"><div class="progress-bar-inner skill-def" style="width: 85%">85%</div></div>
+  </section>
+
+  <!-- ====================== Image Highlights ====================== -->
+  <section>
+    <h2>Career Highlights</h2>
+    <div class="image-section">
+      <div class="image-box">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/LeBron_James_Lakers_2020.jpg" alt="LeBron Dunk">
+        <p>Dunking over defenders</p>
+      </div>
+      <div class="image-box">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f3/LeBron_James_2017.jpg" alt="LeBron Finals MVP">
+        <p>Finals MVP multiple times</p>
+      </div>
+      <div class="image-box">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/03/LeBron_James_cropped.jpg" alt="LeBron Celebration">
+        <p>Celebrating victories</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================== Career Timeline ====================== -->
+  <section>
+  <h2>Career Timeline</h2>
+  <div class="timeline">
+    <div class="timeline-item">
+      <h3>2003 – Drafted No. 1 Overall by the Cleveland Cavaliers</h3>
+      <p>At just 18 years old, LeBron was selected first overall straight out of high school, an extraordinary leap into the pros. His selection signaled massive expectations and few high-schoolers had ever been thrust into the spotlight and handled it so immediately.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2003–04 – Wins NBA Rookie of the Year</h3>
+      <p>LeBron averaged 20.9 points, 5.5 rebounds, and 5.9 assists per game over 79 games. He became the youngest Cavalier ever to win the award and joined legends like Oscar Robertson and Michael Jordan as one of the few to average at least 20/5/5 in their rookie year.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2005 – First All-Star Game Appearance</h3>
+      <p>By his second season, LeBron was selected as a starter for the Eastern Conference All-Star team. This demonstrated league-wide recognition of his talent and rising superstardom.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2006 – Leads Cavaliers to Eastern Conference Finals</h3>
+      <p>LeBron led Cleveland to the Eastern Conference Finals for the first time in years, proving his ability to carry a team deep into the playoffs at only 21 years old. He faced teams like the Detroit Pistons, one of the league's most experienced squads.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2007 – Takes Cavaliers to First NBA Finals (vs. San Antonio Spurs)</h3>
+      <p>LeBron guided a young Cavs team to the Finals against a Spurs team led by Tim Duncan, Tony Parker, and Manu Ginóbili. Even in a sweep, it highlighted his generational-level impact and leadership at age 22.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2008 – First NBA MVP Award</h3>
+      <p>LeBron averaged 30.0 points, 7.9 rebounds, and 7.2 assists per game that season. Winning MVP at 23 solidified him as the league's most dominant and versatile player.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2009 – Second Consecutive MVP</h3>
+      <p>The Cavaliers finished with a league-best 66–16 record. LeBron’s scoring, passing, and defense demonstrated consistency and elite dominance.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2010 – Announces Move to Miami Heat (“The Decision”)</h3>
+      <p>LeBron joined Dwyane Wade and Chris Bosh, forming a superteam that changed player movement in the NBA. The televised announcement highlighted his influence on basketball culture off the court.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2011 – NBA Finals Loss to Dallas Mavericks</h3>
+      <p>In his first season with Miami, LeBron helped reach the Finals but lost to Dirk Nowitzki and the Mavericks. Despite the defeat, his averages of 17.8 points, 7.2 rebounds, and 6.8 assists showed he could elevate a new team immediately.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2012 – First NBA Championship with Miami (vs. Oklahoma City Thunder)</h3>
+      <p>LeBron led the Heat to victory over Kevin Durant, Russell Westbrook, and James Harden. He earned Finals MVP for his 28.6 points, 10.2 rebounds, and 7.4 assists per game, proving his ability to win on the biggest stage.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2013 – Second NBA Championship with Miami (vs. San Antonio Spurs)</h3>
+      <p>LeBron scored 37 points with 12 rebounds in Game 7 to secure the title. His clutch performances, including Ray Allen’s famous game-tying three, underscored his composure under pressure.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2014 – Heat Lose Finals to Spurs</h3>
+      <p>The Spurs, led by Tim Duncan, Tony Parker, and Kawhi Leonard, defeated Miami 4–1. LeBron still averaged 28.2 points and 7.8 rebounds, demonstrating his elite play despite the loss.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2014 – Returns to Cleveland Cavaliers</h3>
+      <p>LeBron returned home, aiming to bring a championship to Cleveland. This move showed loyalty and a commitment to his legacy, inspiring fans citywide.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2015 – NBA Finals Loss to Golden State Warriors</h3>
+      <p>LeBron led Cleveland to the Finals, facing Stephen Curry, Klay Thompson, and Draymond Green. Although they lost in six games, his 35.8 points per game in Game 2 demonstrated unmatched individual performance.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2016 – Historic NBA Championship & Comeback vs. 73–9 Warriors</h3>
+      <p>LeBron led the Cavaliers to overcome a 3–1 deficit against Golden State, who had set an NBA record with 73 wins. He averaged 29.7 points, 11.3 rebounds, and 8.9 assists, and made the iconic chase-down block on Andre Iguodala in Game 7 to seal Cleveland’s first major sports title in 52 years.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2017–2018 – Consecutive Finals Appearances vs. Warriors</h3>
+      <p>LeBron led Cleveland to the Finals both years, facing Kevin Durant, Stephen Curry, and Klay Thompson. Despite losses, he averaged 33.6 points, 12.0 rebounds, and 10.0 assists over the series, showing sustained elite performance.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2018 – Signs with Los Angeles Lakers</h3>
+      <p>LeBron joined the Lakers, an iconic franchise, bringing hope for championships alongside Anthony Davis. His move showcased his influence on team construction and franchise success.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2020 – NBA Championship with Lakers</h3>
+      <p>LeBron led the Lakers to the NBA Bubble championship during the COVID-19 pandemic. He earned Finals MVP with averages of 29.8 points, 11.8 rebounds, and 8.5 assists, proving continued dominance even late in his career.</p>
+    </div>
+    <div class="timeline-item">
+      <h3>2023 – Becomes NBA’s All-Time Leading Scorer</h3>
+      <p>LeBron surpassed Kareem Abdul-Jabbar to become the NBA’s all-time scoring leader. This milestone reflects his longevity, consistency, and excellence over two decades.</p>
+    </div>
+  </div>
+</section>
+
+
+  <!-- ====================== Footer ====================== -->
+  <footer>
+    <p>&copy; 2025 LeBron James Infographic. Data from NBA statistics and historical records.</p>
+  </footer>
+
+</div>
+
+</body>
+</html>

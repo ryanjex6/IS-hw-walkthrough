@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Homer Donut + LeBron Visualization</title>
+<style>
+  /* Simpsons-inspired palette */
+  :root {
+    --simpson-yellow: #FFEB3B;
+    --header-blue: #184B8B;
+    --accent-pink: #FF6FA3;
+    --navy-text: #0B2B4A;
+    --muted: #2F3E46;
+    --card-bg: rgba(11,43,74,0.06);
+    --max-width: 900px;
+    --radius: 12px;
+    --shadow: 0 6px 18px rgba(11,43,74,0.08);
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, var(--simpson-yellow) 0%, #FFF8C4 100%);
+    color: var(--navy-text);
+    margin: 0;
+    padding: 20px;
+  }
+
+  header {
+    background: var(--header-blue);
+    color: white;
+    padding: 18px 22px;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+  }
+
+  header .logo {
+    width: 66px;
+    height: 66px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-pink) 0%, #FFD1DC 60%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 28px;
+    color: #fff;
+  }
+
+  header h1 {
+    font-size: 20px;
+    margin: 0;
+    letter-spacing: 0.2px;
+  }
+
+  main {
+    margin-top: 18px;
+    display: grid;
+    gap: 18px;
+    max-width: var(--max-width);
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  h2 {
+    margin-top: 0;
+    color: var(--header-blue);
+    font-size: 18px;
+  }
+
+  ol.steps {
+    padding-left: 20px;
+  }
+
+  .step {
+    margin: 14px 0;
+    padding: 12px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.6);
+    border: 1px solid rgba(11,43,74,0.04);
+  }
+
+  .step .title {
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  /* Bar chart styles */
+  .chart-container {
+    max-width: 800px;
+    margin: 20px auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  }
+
+  .bar {
+    display: flex;
+    align-items: flex-end;
+    margin: 3px 0;
+    background: #ff9800;
+    height: 0;
+    border-radius: 6px 6px 0 0;
+    transition: height 0.5s ease;
+    position: relative;
+  }
+
+  .bar span {
+    position: absolute;
+    top: -20px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+  }
+
+  .x-axis {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 12px;
+  }
+
+  .tooltip {
+    position: absolute;
+    background: var(--header-blue);
+    color: #fff;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    display: none;
+    pointer-events: none;
+  }
+
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">D'OH</div>
+    <div>
+      <h1>How to Eat a Donut Like Homer Simpson & LeBron Visualization</h1>
+    </div>
+  </header>
+
+  <main>
+    <!-- Homer donut content -->
+    <section class="card">
+      <h2>Homer Simpson Donut Guide</h2>
+      <ol class="steps">
+        <li class="step">
+          <div class="title">1. Choose the right donut</div>
+          Pick a soft donut, ideally with pink frosting and sprinkles.
+        </li>
+        <li class="step">
+          <div class="title">2. Hold it like it's sacred</div>
+          Cradle the donut gently, admire it, and smell it before eating.
+        </li>
+        <li class="step">
+          <div class="title">3. Take the first bite</div>
+          A big, decisive bite. Chew slowly and savor the experience.
+        </li>
+        <li class="step">
+          <div class="title">4. Continue with devotion</div>
+          Repeat bites purposefully. Enjoy frosting or sprinkles that fall.
+        </li>
+      </ol>
+      <p>Learn more about <a href="https://en.wikipedia.org/wiki/Homer_Simpson" target="_blank">Homer Simpson</a> and <a href="https://en.wikipedia.org/wiki/Doughnut" target="_blank">donuts</a>.</p>
+    </section>
+
+    <!-- LeBron points chart -->
+    <section class="card">
+      <h2>LeBron James Career Points</h2>
+      <div class="chart-container" id="chart"></div>
+      <div class="tooltip" id="tooltip"></div>
+    </section>
+  </main>
+
+<script>
+  // LeBron points data
+  const seasons = [
+    { year: "2003-04", points: 1654 },
+    { year: "2004-05", points: 2176 },
+    { year: "2005-06", points: 2478 },
+    { year: "2006-07", points: 2132 },
+    { year: "2007-08", points: 2304 },
+    { year: "2008-09", points: 2309 },
+    { year: "2009-10", points: 2250 },
+    { year: "2010-11", points: 2111 },
+    { year: "2011-12", points: 2036 },
+    { year: "2012-13", points: 2089 },
+    { year: "2013-14", points: 2089 },
+    { year: "2014-15", points: 1920 },
+    { year: "2015-16", points: 1954 },
+    { year: "2016-17", points: 2037 },
+    { year: "2017-18", points: 2251 },
+    { year: "2018-19", points: 1505 },
+    { year: "2019-20", points: 1698 },
+    { year: "2020-21", points: 1505 },
+    { year: "2021-22", points: 1669 },
+    { year: "2022-23", points: 1634 }
+  ];
+
+  const chart = document.getElementById('chart');
+  const tooltip = document.getElementById('tooltip');
+  const maxPoints = Math.max(...seasons.map(s => s.points));
+
+  seasons.forEach(season => {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = (season.points / maxPoints * 300) + 'px';
+    const label = document.createElement('span');
+    label.textContent = season.points;
+    bar.appendChild(label);
+
+    bar.addEventListener('mousemove', e => {
+      tooltip.style.display = 'block';
+      tooltip.style.left = e.pageX + 10 + 'px';
+      tooltip.style.top = e.pageY - 25 + 'px';
+      tooltip.textContent = `${season.year}: ${season.points} pts`;
+    });
+
+    bar.addEventListener('mouseleave', () => tooltip.style.display = 'none');
+
+    chart.appendChild(bar);
+  });
+
+  // x-axis labels
+  const xAxis = document.createElement('div');
+  xAxis.className = 'x-axis';
+  seasons.forEach(season => {
+    const label = document.createElement('div');
+    label.textContent = season.year.split('-')[0];
+    xAxis.appendChild(label);
+  });
+  chart.appendChild(xAxis);
+</script>
+</body>
+</html>
